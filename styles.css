@@ -1,0 +1,797 @@
+/* =========================================================================
+   CineWave Entertainment — Design System & Application Styles
+   ========================================================================= */
+
+:root {
+  /* Palette */
+  --ink: #f2efe9;
+  --ink-dim: #b7b3aa;
+  --stage: #111220;
+  --stage-alt: #191b29;
+  --panel: #1d1f30;
+  --line: rgba(242, 239, 233, 0.11);
+  --line-strong: rgba(242, 239, 233, 0.22);
+
+  --marquee: #e8b04b;
+  --marquee-hover: #f0bb60;
+  --marquee-dim: rgba(232, 176, 75, 0.16);
+
+  --velvet: #b4434f;
+  --velvet-dim: rgba(180, 67, 79, 0.14);
+
+  --sage: #7fa37b;
+  --sage-dim: rgba(127, 163, 123, 0.14);
+
+  /* Typography & Layout */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --radius: 4px;
+  --max-width: 1080px;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 1200px 600px at 50% -10%, rgba(232, 176, 75, 0.08), transparent 60%),
+    var(--stage);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ---------- Marquee Header ---------- */
+.marquee {
+  text-align: center;
+  padding: 28px 20px 34px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.marquee-frame {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 26px 10px;
+  position: relative;
+}
+
+.marquee-frame::before,
+.marquee-frame::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--marquee) 0 3px, transparent 3px 9px);
+  opacity: 0.55;
+}
+
+.marquee-frame::before {
+  left: 0;
+}
+
+.marquee-frame::after {
+  right: 0;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--marquee);
+  text-shadow: 0 0 26px rgba(232, 176, 75, 0.35);
+}
+
+.tagline {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+}
+
+.brand-lit .brand {
+  animation: ignite 0.9s ease-out;
+}
+
+@keyframes ignite {
+  0% {
+    opacity: 0;
+    text-shadow: none;
+    letter-spacing: 0.16em;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 26px rgba(232, 176, 75, 0.35);
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ---------- Stage Tracker ---------- */
+.tracker {
+  display: flex;
+  align-items: stretch;
+  margin: 36px 0 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--stage-alt);
+}
+
+.stub {
+  flex: 1;
+  padding: 16px 14px;
+  position: relative;
+  border-right: 1px dashed var(--line-strong);
+}
+
+.stub:last-child {
+  border-right: none;
+}
+
+.stub::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--stage);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.stub:last-child::after {
+  display: none;
+}
+
+.stub-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  margin-bottom: 4px;
+}
+
+.stub-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.stub.active {
+  background: var(--marquee-dim);
+}
+
+.stub.active .stub-num,
+.stub.active .stub-name {
+  color: var(--marquee);
+}
+
+.stub.done .stub-name {
+  color: var(--sage);
+}
+
+.stub.done .stub-num::before {
+  content: "✓ ";
+  color: var(--sage);
+}
+
+/* ---------- Main Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px 32px;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+}
+
+.panel .sub {
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  margin: 0 0 26px;
+}
+
+/* ---------- Form Elements ---------- */
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: var(--stage-alt);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 11px 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--marquee);
+  box-shadow: 0 0 0 3px var(--marquee-dim);
+}
+
+.field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field.error input,
+.field.error select {
+  border-color: var(--velvet);
+}
+
+.field-error-msg {
+  color: var(--velvet);
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--marquee);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--marquee);
+  color: #1a1304;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--marquee-hover);
+}
+
+.btn-primary:disabled {
+  background: #4a4327;
+  color: #8b846a;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--marquee);
+  color: var(--marquee);
+}
+
+.btn-reject {
+  background: transparent;
+  color: var(--velvet);
+  border-color: var(--velvet);
+}
+
+.btn-reject:hover {
+  background: var(--velvet-dim);
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Availability / Queue Card ---------- */
+.check-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  background: var(--stage-alt);
+}
+
+.check-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 0.92rem;
+}
+
+.check-row + .check-row {
+  border-top: 1px solid var(--line);
+}
+
+.check-row .k {
+  color: var(--ink-dim);
+}
+
+.verdict {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.verdict.pass {
+  background: var(--sage-dim);
+  color: var(--sage);
+}
+
+.verdict.fail {
+  background: var(--velvet-dim);
+  color: var(--velvet);
+}
+
+/* ---------- Seat Map ---------- */
+.screen-bar {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  margin: 4px 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.seat-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.row-label {
+  width: 18px;
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.seat {
+  width: 28px;
+  height: 24px;
+  border-radius: 4px 4px 2px 2px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.08s ease;
+}
+
+.seat:focus-visible {
+  outline: 2px solid var(--marquee);
+  outline-offset: 2px;
+}
+
+.seat.taken {
+  background: rgba(242, 239, 233, 0.06);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.seat.selected {
+  background: var(--marquee);
+  border-color: var(--marquee);
+}
+
+.seat.avail:hover {
+  border-color: var(--marquee);
+  transform: translateY(-1px);
+}
+
+.seat-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  margin-bottom: 24px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid var(--line-strong);
+}
+
+.legend-swatch.avail {
+  background: transparent;
+}
+
+.legend-swatch.selected {
+  background: var(--marquee);
+  border-color: var(--marquee);
+}
+
+.legend-swatch.taken {
+  background: rgba(242, 239, 233, 0.06);
+  border-color: var(--line);
+}
+
+.helptext {
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  margin: -10px 0 18px;
+  text-align: center;
+}
+
+/* ---------- Summary & Ticket ---------- */
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  font-size: 0.94rem;
+}
+
+.summary-line + .summary-line {
+  border-top: 1px solid var(--line);
+}
+
+.summary-line.total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.summary-line .k {
+  color: var(--ink-dim);
+}
+
+.ticket {
+  background: linear-gradient(135deg, var(--stage-alt), var(--panel));
+  border: 1px solid var(--marquee);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 96px;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--line-strong) 0 6px, transparent 6px 12px);
+}
+
+.ticket-main {
+  padding-right: 116px;
+}
+
+.ticket-stub-side {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  color: var(--marquee);
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+.ticket h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.ticket .meta {
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  margin-bottom: 18px;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+
+.ticket-grid .k {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  margin-bottom: 3px;
+}
+
+.ticket-grid .v {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Confirmation Email Preview ---------- */
+.email-card {
+  margin-top: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.email-head {
+  background: var(--stage-alt);
+  padding: 12px 18px;
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--line);
+}
+
+.email-head b {
+  color: var(--ink);
+}
+
+.email-body {
+  padding: 20px 22px;
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+
+/* ---------- Terminal Notices ---------- */
+.notice {
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  border: 1px solid var(--velvet);
+  background: var(--velvet-dim);
+}
+
+.notice h2 {
+  color: var(--velvet);
+}
+
+/* ---------- Side Case Panel ---------- */
+.case-panel {
+  background: var(--stage-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: sticky;
+  top: 24px;
+}
+
+.case-panel h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  margin: 0 0 16px;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.cp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.83rem;
+  border-top: 1px solid var(--line);
+}
+
+.cp-row:first-of-type {
+  border-top: none;
+}
+
+.cp-row .k {
+  color: var(--ink-dim);
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip.pending,
+.chip.notstarted {
+  background: rgba(242, 239, 233, 0.1);
+  color: var(--ink-dim);
+}
+
+.chip.confirmed,
+.chip.booked,
+.chip.resolved,
+.chip.ontrack {
+  background: var(--sage-dim);
+  color: var(--sage);
+}
+
+.chip.rejected,
+.chip.blocked {
+  background: var(--velvet-dim);
+  color: var(--velvet);
+}
+
+.chip.processing {
+  background: var(--marquee-dim);
+  color: var(--marquee);
+}
+
+/* ---------- Footer ---------- */
+.footer-note {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.76rem;
+  margin-top: 46px;
+  line-height: 1.7;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--marquee);
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .case-panel {
+    position: static;
+  }
+
+  .tracker {
+    flex-direction: column;
+  }
+
+  .stub {
+    border-right: none;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+
+  .stub:last-child {
+    border-bottom: none;
+  }
+
+  .stub::after {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 22px 18px;
+  }
+
+  .row2,
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket::before,
+  .ticket-stub-side {
+    display: none;
+  }
+
+  .ticket-main {
+    padding-right: 0;
+  }
+}
+
+/* ---------- Print Ticket ---------- */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .tracker,
+  .case-panel,
+  .btn-row,
+  .footer-note {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .ticket,
+  .email-card {
+    background: #fff;
+    color: #111;
+    border-color: #333;
+  }
+}
