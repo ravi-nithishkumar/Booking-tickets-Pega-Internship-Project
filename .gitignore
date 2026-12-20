@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Legacy/unrelated local workspace files
+CineWave_Entertainment_App (1).html
+cinewave-app.jsx
+*.pptx
+*.zip
