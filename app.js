@@ -4,23 +4,96 @@
   /* -------------------------------------------------------------------------
      Catalog Data — Movies, Shows, Routing & Workflow Stages
   ------------------------------------------------------------------------- */
+  const LANGUAGES = ['Tamil', 'English', 'Malayalam', 'Kannada', 'Telugu', 'Hindi'];
+
   const MOVIES = [
-    { id: 'MV-001', name: 'Midnight Ember', genre: 'Drama', language: 'English', duration: '2h 08m', rating: 'PG-13' },
-    { id: 'MV-002', name: 'The Glass Orchard', genre: 'Fantasy', language: 'English', duration: '1h 54m', rating: 'PG' },
-    { id: 'MV-003', name: 'Harbor Static', genre: 'Thriller', language: 'English', duration: '2h 15m', rating: 'R' },
-    { id: 'MV-004', name: 'Paper Kites, Iron Skies', genre: 'Animation', language: 'English', duration: '1h 42m', rating: 'PG' },
-    { id: 'MV-005', name: 'Six Days in Vantage', genre: 'Sci-Fi', language: 'English', duration: '2h 22m', rating: 'PG-13' },
+    // Tamil
+    { id: 'MV-TA-01', name: 'Leo', genre: 'Action', language: 'Tamil', duration: '2h 44m', rating: 'UA' },
+    { id: 'MV-TA-02', name: 'Vikram', genre: 'Action Thriller', language: 'Tamil', duration: '2h 55m', rating: 'UA' },
+    { id: 'MV-TA-03', name: 'Jailer', genre: 'Action Comedy', language: 'Tamil', duration: '2h 48m', rating: 'UA' },
+    { id: 'MV-TA-04', name: 'Ponniyin Selvan: I', genre: 'Historical Drama', language: 'Tamil', duration: '2h 47m', rating: 'UA' },
+    { id: 'MV-TA-05', name: 'Amaran', genre: 'Biographical War', language: 'Tamil', duration: '2h 49m', rating: 'UA' },
+
+    // English
+    { id: 'MV-EN-01', name: 'Interstellar', genre: 'Sci-Fi', language: 'English', duration: '2h 49m', rating: 'PG-13' },
+    { id: 'MV-EN-02', name: 'Dune: Part Two', genre: 'Sci-Fi Adventure', language: 'English', duration: '2h 46m', rating: 'PG-13' },
+    { id: 'MV-EN-03', name: 'Inception', genre: 'Sci-Fi Thriller', language: 'English', duration: '2h 28m', rating: 'PG-13' },
+    { id: 'MV-EN-04', name: 'Oppenheimer', genre: 'Biography Drama', language: 'English', duration: '3h 00m', rating: 'R' },
+    { id: 'MV-EN-05', name: 'The Dark Knight', genre: 'Action Crime', language: 'English', duration: '2h 32m', rating: 'PG-13' },
+
+    // Malayalam
+    { id: 'MV-ML-01', name: 'Manjummel Boys', genre: 'Survival Thriller', language: 'Malayalam', duration: '2h 15m', rating: 'U' },
+    { id: 'MV-ML-02', name: 'Premalu', genre: 'Romantic Comedy', language: 'Malayalam', duration: '2h 36m', rating: 'U' },
+    { id: 'MV-ML-03', name: 'Aavesham', genre: 'Action Comedy', language: 'Malayalam', duration: '2h 35m', rating: 'UA' },
+    { id: 'MV-ML-04', name: 'Drishyam', genre: 'Crime Thriller', language: 'Malayalam', duration: '2h 40m', rating: 'U' },
+    { id: 'MV-ML-05', name: 'Bramayugam', genre: 'Folk Horror', language: 'Malayalam', duration: '2h 19m', rating: 'UA' },
+
+    // Kannada
+    { id: 'MV-KN-01', name: 'K.G.F: Chapter 2', genre: 'Action Drama', language: 'Kannada', duration: '2h 48m', rating: 'UA' },
+    { id: 'MV-KN-02', name: 'Kantara', genre: 'Action Folklore', language: 'Kannada', duration: '2h 28m', rating: 'UA' },
+    { id: 'MV-KN-03', name: '777 Charlie', genre: 'Adventure Drama', language: 'Kannada', duration: '2h 44m', rating: 'UA' },
+    { id: 'MV-KN-04', name: 'Sapta Sagaradaache Ello', genre: 'Romantic Drama', language: 'Kannada', duration: '2h 22m', rating: 'UA' },
+    { id: 'MV-KN-05', name: 'Ugramm', genre: 'Action Thriller', language: 'Kannada', duration: '2h 15m', rating: 'UA' },
+
+    // Telugu
+    { id: 'MV-TE-01', name: 'RRR', genre: 'Action Epic', language: 'Telugu', duration: '3h 07m', rating: 'UA' },
+    { id: 'MV-TE-02', name: 'Baahubali 2: The Conclusion', genre: 'Epic Fantasy', language: 'Telugu', duration: '2h 47m', rating: 'UA' },
+    { id: 'MV-TE-03', name: 'Kalki 2898 AD', genre: 'Sci-Fi Epic', language: 'Telugu', duration: '3h 01m', rating: 'UA' },
+    { id: 'MV-TE-04', name: 'Pushpa 2: The Rule', genre: 'Action Drama', language: 'Telugu', duration: '3h 20m', rating: 'UA' },
+    { id: 'MV-TE-05', name: 'Salaar', genre: 'Action Thriller', language: 'Telugu', duration: '2h 55m', rating: 'A' },
+
+    // Hindi
+    { id: 'MV-HI-01', name: 'Jawan', genre: 'Action Thriller', language: 'Hindi', duration: '2h 49m', rating: 'UA' },
+    { id: 'MV-HI-02', name: 'Pathaan', genre: 'Spy Action', language: 'Hindi', duration: '2h 26m', rating: 'UA' },
+    { id: 'MV-HI-03', name: '3 Idiots', genre: 'Comedy Drama', language: 'Hindi', duration: '2h 50m', rating: 'UA' },
+    { id: 'MV-HI-04', name: 'Dangal', genre: 'Sports Drama', language: 'Hindi', duration: '2h 41m', rating: 'U' },
+    { id: 'MV-HI-05', name: 'Stree 2', genre: 'Horror Comedy', language: 'Hindi', duration: '2h 27m', rating: 'UA' },
   ];
 
-  const SHOWS = [
-    { id: 'SH-101', movieId: 'MV-001', theatre: 'CineWave Grand Hall', location: 'Downtown', showType: 'Premium', date: '2026-09-05', time: '7:30 PM', totalSeats: 40, availableSeats: 6, price: 16.5 },
-    { id: 'SH-102', movieId: 'MV-001', theatre: 'CineWave Riverside 4', location: 'Riverside', showType: 'Regular', date: '2026-09-05', time: '9:45 PM', totalSeats: 40, availableSeats: 22, price: 11.0 },
-    { id: 'SH-103', movieId: 'MV-002', theatre: 'CineWave Grand Hall', location: 'Downtown', showType: 'Regular', date: '2026-09-06', time: '4:15 PM', totalSeats: 40, availableSeats: 31, price: 11.0 },
-    { id: 'SH-104', movieId: 'MV-003', theatre: 'CineWave IMAX Dome', location: 'Uptown', showType: 'IMAX', date: '2026-09-05', time: '8:00 PM', totalSeats: 40, availableSeats: 3, price: 19.5 },
-    { id: 'SH-105', movieId: 'MV-004', theatre: 'CineWave Riverside 4', location: 'Riverside', showType: 'Regular', date: '2026-09-07', time: '2:00 PM', totalSeats: 40, availableSeats: 28, price: 9.5 },
-    { id: 'SH-106', movieId: 'MV-005', theatre: 'CineWave IMAX Dome', location: 'Uptown', showType: 'IMAX', date: '2026-09-06', time: '9:15 PM', totalSeats: 40, availableSeats: 9, price: 19.5 },
-    { id: 'SH-107', movieId: 'MV-005', theatre: 'CineWave Grand Hall', location: 'Downtown', showType: 'Premium', date: '2026-09-08', time: '6:30 PM', totalSeats: 40, availableSeats: 14, price: 16.5 },
+  const THEATRES = [
+    { theatre: 'CineWave Grand Hall', location: 'Downtown', showType: 'Premium', price: 16.5, times: ['4:30 PM', '7:30 PM'] },
+    { theatre: 'CineWave Riverside 4', location: 'Riverside', showType: 'Regular', price: 11.0, times: ['2:00 PM', '9:45 PM'] },
+    { theatre: 'CineWave IMAX Dome', location: 'Uptown', showType: 'IMAX', price: 19.5, times: ['6:15 PM', '9:15 PM'] },
   ];
+
+  const SHOW_DATES = ['2026-12-21', '2026-12-22', '2026-12-23'];
+  const SEAT_AVAILABILITY_PRESETS = [6, 22, 31, 3, 28, 9, 14, 18, 25, 11];
+
+  const SHOWS = MOVIES.flatMap((movie, index) => {
+    const primary = THEATRES[index % THEATRES.length];
+    const secondary = THEATRES[(index + 1) % THEATRES.length];
+    const dateA = SHOW_DATES[index % SHOW_DATES.length];
+    const dateB = SHOW_DATES[(index + 1) % SHOW_DATES.length];
+    const availA = SEAT_AVAILABILITY_PRESETS[index % SEAT_AVAILABILITY_PRESETS.length];
+    const availB = SEAT_AVAILABILITY_PRESETS[(index + 4) % SEAT_AVAILABILITY_PRESETS.length];
+
+    return [
+      {
+        id: `SH-${String(index * 2 + 101).padStart(3, '0')}`,
+        movieId: movie.id,
+        theatre: primary.theatre,
+        location: primary.location,
+        showType: primary.showType,
+        date: dateA,
+        time: primary.times[index % primary.times.length],
+        totalSeats: 40,
+        availableSeats: availA,
+        price: primary.price,
+      },
+      {
+        id: `SH-${String(index * 2 + 102).padStart(3, '0')}`,
+        movieId: movie.id,
+        theatre: secondary.theatre,
+        location: secondary.location,
+        showType: secondary.showType,
+        date: dateB,
+        time: secondary.times[(index + 1) % secondary.times.length],
+        totalSeats: 40,
+        availableSeats: availB,
+        price: secondary.price,
+      },
+    ];
+  });
 
   const ROUTES = {
     Regular: 'Regular Booking',
@@ -54,6 +127,7 @@
       step: 'capture',
       customerName: '',
       customerEmail: '',
+      selectedLanguage: 'All',
       movieId: '',
       showId: '',
       numberOfTickets: 2,
@@ -255,10 +329,22 @@
   /* ---------- Stage 1: Capture Ticket Request ---------- */
   function renderStageCapture() {
     const el = document.createElement('div');
-    const movieOptions = MOVIES.map(
-      (movie) =>
-        `<option value="${escapeHtml(movie.id)}"${state.movieId === movie.id ? ' selected' : ''}>${escapeHtml(movie.name)} — ${escapeHtml(movie.genre)} (${escapeHtml(movie.duration)})</option>`
+    const filteredMovies =
+      state.selectedLanguage === 'All'
+        ? MOVIES
+        : MOVIES.filter((movie) => movie.language === state.selectedLanguage);
+
+    const languageOptions = LANGUAGES.map(
+      (lang) =>
+        `<option value="${escapeHtml(lang)}"${state.selectedLanguage === lang ? ' selected' : ''}>${escapeHtml(lang)}</option>`
     ).join('');
+
+    const movieOptions = filteredMovies
+      .map(
+        (movie) =>
+          `<option value="${escapeHtml(movie.id)}"${state.movieId === movie.id ? ' selected' : ''}>${escapeHtml(movie.name)} — ${escapeHtml(movie.genre)} · ${escapeHtml(movie.language)} (${escapeHtml(movie.duration)})</option>`
+      )
+      .join('');
 
     const availableShows = state.movieId ? showsForMovie(state.movieId) : [];
     const showOptions = availableShows
@@ -270,7 +356,7 @@
 
     el.innerHTML = `
       <h2>Capture Ticket Request</h2>
-      <p class="sub">Tell us who is booking and which show you would like to see.</p>
+      <p class="sub">Tell us who is booking and choose from Tamil, English, Malayalam, Kannada, Telugu, or Hindi movies.</p>
 
       <form id="capture-form" novalidate>
         <div class="row2">
@@ -286,13 +372,23 @@
           </div>
         </div>
 
-        <div class="field${errors.movieId ? ' error' : ''}">
-          <label for="f-movie">Movie</label>
-          <select id="f-movie">
-            <option value="">Select a movie…</option>
-            ${movieOptions}
-          </select>
-          ${errors.movieId ? `<div class="field-error-msg">${escapeHtml(errors.movieId)}</div>` : ''}
+        <div class="row2">
+          <div class="field">
+            <label for="f-lang">Language</label>
+            <select id="f-lang">
+              <option value="All"${state.selectedLanguage === 'All' ? ' selected' : ''}>All Languages (${MOVIES.length} movies)</option>
+              ${languageOptions}
+            </select>
+          </div>
+
+          <div class="field${errors.movieId ? ' error' : ''}">
+            <label for="f-movie">Movie (${filteredMovies.length} available)</label>
+            <select id="f-movie">
+              <option value="">Select a movie…</option>
+              ${movieOptions}
+            </select>
+            ${errors.movieId ? `<div class="field-error-msg">${escapeHtml(errors.movieId)}</div>` : ''}
+          </div>
         </div>
 
         <div class="field${errors.showId ? ' error' : ''}">
@@ -321,6 +417,16 @@
     });
     el.querySelector('#f-email').addEventListener('input', (event) => {
       state.customerEmail = event.target.value;
+    });
+    el.querySelector('#f-lang').addEventListener('change', (event) => {
+      state.selectedLanguage = event.target.value;
+      const currentMovie = getMovie(state.movieId);
+      if (state.selectedLanguage !== 'All' && currentMovie && currentMovie.language !== state.selectedLanguage) {
+        state.movieId = '';
+        state.showId = '';
+        state.seatsSelected = [];
+      }
+      render();
     });
     el.querySelector('#f-movie').addEventListener('change', (event) => {
       state.movieId = event.target.value;
@@ -391,7 +497,7 @@
       <p class="sub">Business rule: <em>Check Seat Availability</em> — compares tickets requested against seats available.</p>
 
       <div class="check-card">
-        <div class="check-row"><span class="k">Movie</span><span>${escapeHtml(movie.name)}</span></div>
+        <div class="check-row"><span class="k">Movie</span><span>${escapeHtml(movie.name)} (${escapeHtml(movie.language)})</span></div>
         <div class="check-row"><span class="k">Show</span><span>${escapeHtml(show.theatre)} · ${escapeHtml(show.date)} ${escapeHtml(show.time)}</span></div>
         <div class="check-row"><span class="k">Show type</span><span>${escapeHtml(show.showType)}</span></div>
         <div class="check-row"><span class="k">Ticket price</span><span>${formatCurrency(show.price)}</span></div>
@@ -505,7 +611,7 @@
 
       <div class="summary-line"><span class="k">Customer</span><span>${escapeHtml(state.customerName)}</span></div>
       <div class="summary-line"><span class="k">Email</span><span>${escapeHtml(state.customerEmail)}</span></div>
-      <div class="summary-line"><span class="k">Movie</span><span>${escapeHtml(movie.name)}</span></div>
+      <div class="summary-line"><span class="k">Movie</span><span>${escapeHtml(movie.name)} (${escapeHtml(movie.language)})</span></div>
       <div class="summary-line"><span class="k">Theatre</span><span>${escapeHtml(show.theatre)}</span></div>
       <div class="summary-line"><span class="k">Show</span><span>${escapeHtml(show.date)} · ${escapeHtml(show.time)} · ${escapeHtml(show.showType)}</span></div>
       <div class="summary-line"><span class="k">Seats</span><span>${escapeHtml(state.seatsSelected.join(', '))}</span></div>
@@ -588,7 +694,7 @@
       <div class="ticket">
         <div class="ticket-main">
           <h3>${escapeHtml(movie.name)}</h3>
-          <div class="meta">${escapeHtml(show.theatre)} · ${escapeHtml(show.location)}</div>
+          <div class="meta">${escapeHtml(movie.language)} · ${escapeHtml(show.theatre)} · ${escapeHtml(show.location)}</div>
           <div class="ticket-grid">
             <div><div class="k">Show date</div><div class="v">${escapeHtml(show.date)}</div></div>
             <div><div class="k">Show time</div><div class="v">${escapeHtml(show.time)}</div></div>
@@ -620,7 +726,7 @@
       '',
       'Your movie ticket booking has been successfully confirmed.',
       '',
-      `Movie: ${movie.name}`,
+      `Movie: ${movie.name} (${movie.language})`,
       `Theatre: ${show.theatre}`,
       `Show Date: ${show.date}`,
       `Show Time: ${show.time}`,
